@@ -12,7 +12,7 @@ import { industries } from '@/data/industries';
 import { services } from '@/data/services';
 import type { Service } from '@/types/service-subitem';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 const industrySeoMeta: Record<string, { title: string; description: string }> = {
   'commercial-shipping': {
@@ -71,6 +71,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: `${siteUrl}/industries/${slug}`,
+      images: ['/opengraph-image'],
     },
     alternates: {
       canonical: `/industries/${slug}`,

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Maritime Blog & Technical Insights | Green Ship Technologies',
     description: 'Technical insights and industry news from our naval architects, marine engineers & surveyors. Topics: marine software, ship design, IHM surveys, flag registration & offshore renewable energy.',
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/blog',
   },

@@ -7,7 +7,7 @@ import ContactForm from '@/components/ContactForm';
 import Script from 'next/script';
 import { contactInfo } from '@/data/company';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 export const metadata: Metadata = {
   title: 'Contact Us | Green Ship Technologies | Maritime Services Enquiry',
@@ -16,7 +16,8 @@ export const metadata: Metadata = {
     title: 'Contact Green Ship Technologies | Navi Mumbai, India',
     description: 'Get in touch with our maritime experts for project consultations, service enquiries & quotes. Specialists in ship design, marine software, IHM surveys, flag registration & offshore engineering.',
     url: `${siteUrl}/contact`,
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/contact',
   },

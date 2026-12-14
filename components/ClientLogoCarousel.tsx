@@ -45,7 +45,7 @@ export default function ClientLogoCarousel() {
             >
               <Image
                 src={`/clients/${logo}`}
-                alt={`Client ${i + 1}`}
+                alt={`Green Ship Technologies client logo ${i + 1}`}
                 width={120}
                 height={60}
                 quality={85}

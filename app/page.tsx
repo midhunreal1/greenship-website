@@ -21,7 +21,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Green Ship Technologies | Maritime Services & Marine Software | India',
     description: 'Expert maritime services from Navi Mumbai — Ecoloadmaster loadicator software, naval architecture, IHM surveys, flag registration (Panama/Liberia), offshore engineering & ship broking. 15+ years, 200+ clients.',
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/',
   },

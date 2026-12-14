@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'About Green Ship Technologies | Maritime Experts Since 2009',
     description: 'Founded in 2009, Green Ship Technologies is a trusted name in maritime services — ship design, Ecoloadmaster software, IHM surveys, flag registration & offshore engineering from Navi Mumbai, India.',
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/about',
   },

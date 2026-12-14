@@ -8,7 +8,7 @@ import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 import { industries } from '@/data/industries';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 export const metadata: Metadata = {
   title: 'Maritime Industries We Serve | Green Ship Technologies',
@@ -17,7 +17,8 @@ export const metadata: Metadata = {
     title: 'Maritime Industries We Serve | Green Ship Technologies',
     description: 'Expert maritime services across 8 key industry sectors — commercial shipping, offshore engineering, renewable energy, naval defence, shipbuilding, port operations & more.',
     url: `${siteUrl}/industries`,
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/industries',
   },

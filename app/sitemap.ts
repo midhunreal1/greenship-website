@@ -1,9 +1,11 @@
 import type { MetadataRoute } from 'next';
 import { services } from '@/data/services';
 import { industries } from '@/data/industries';
+import { blogPosts } from '@/data/blog';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
-const now = new Date();
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
+// Bump this date when site content changes materially; a fresh date on every build teaches Google to ignore lastmod.
+const now = new Date('2026-12-14');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
@@ -14,8 +16,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
 { url: `${siteUrl}/client-portfolio`, lastModified: now, changeFrequency: 'monthly', priority: 0.7 },
     { url: `${siteUrl}/contact`, lastModified: now, changeFrequency: 'yearly', priority: 0.8 },
     { url: `${siteUrl}/blog`, lastModified: now, changeFrequency: 'weekly', priority: 0.8 },
-    { url: `${siteUrl}/privacy-policy`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
-    { url: `${siteUrl}/terms-of-service`, lastModified: now, changeFrequency: 'yearly', priority: 0.3 },
   ];
 
   const serviceRoutes: MetadataRoute.Sitemap = services.flatMap((service) => [
@@ -42,5 +42,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.75,
   }));
 
-  return [...staticRoutes, ...serviceRoutes, ...industryRoutes];
+  const blogRoutes: MetadataRoute.Sitemap = blogPosts.map((post) => {
+    const published = new Date(post.publishedDate);
+    return {
+      url: `${siteUrl}/blog/${post.slug}`,
+      lastModified: isNaN(published.getTime()) ? now : published,
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    };
+  });
+
+  return [...staticRoutes, ...serviceRoutes, ...industryRoutes, ...blogRoutes];
 }

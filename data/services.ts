@@ -141,6 +141,26 @@ export const services: Service[] = [
         description: 'Streamlined vessel registration under leading open registries — Panama, Liberia, Palau, ST. Kitts & Nevis, Comoros, Cook Islands, and Belize.',
         href: '/services/flag-registration-services',
       },
+      {
+        title: "Panama Flag Registration",
+        slug: "panama-flag-registration",
+        description: "Register your vessel under the Panama flag with Green Ship Technologies \u2014 flag selection advice, document preparation, compliance verification and coordination with the Panama registry, from Navi Mumbai, India.",
+      },
+      {
+        title: "Liberia Flag Registration",
+        slug: "liberia-flag-registration",
+        description: "Register your vessel under the Liberia flag with Green Ship Technologies \u2014 flag selection advice, document preparation, compliance verification and coordination with the Liberia registry, from Navi Mumbai, India.",
+      },
+      {
+        title: "Palau Flag Registration",
+        slug: "palau-flag-registration",
+        description: "Register your vessel under the Palau flag with Green Ship Technologies \u2014 flag selection advice, document preparation, compliance verification and coordination with the Palau registry, from Navi Mumbai, India.",
+      },
+      {
+        title: "St. Kitts & Nevis Flag Registration",
+        slug: "st-kitts-nevis-flag-registration",
+        description: "Register your vessel under the St. Kitts & Nevis flag with Green Ship Technologies \u2014 flag selection advice, document preparation, compliance verification and coordination with the St. Kitts & Nevis registry, from Navi Mumbai, India.",
+      },
     ],
   },
 ];

@@ -13,7 +13,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Maritime Services | Green Ship Technologies | Navi Mumbai, India',
     description: 'Expert maritime solutions — marine software, ship design, vessel surveys, flag registration, offshore engineering, renewable energy & ship broking. Trusted by 200+ clients since 2009.',
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/services',
   },

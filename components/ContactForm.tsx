@@ -74,7 +74,7 @@ export default function ContactForm() {
               />
             </div>
             <div>
-              <label htmlFor="phone" className="block text-sm font-semibold text-navy mb-1">Phone</label>
+              <label htmlFor="phone" className="block text-sm font-semibold text-navy mb-1">Phone (optional)</label>
               <input
                 id="phone" type="tel" name="phone" value={form.phone} onChange={handleChange}
                 placeholder="+X XXXXX XXXXX"

@@ -12,7 +12,8 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Client Portfolio | Green Ship Technologies',
     description: '200+ clients, 500+ projects across 4 continents. Trusted maritime service provider since 2009 — serving commercial shipping, offshore, naval & renewable energy sectors.',
-  },
+      images: ['/opengraph-image'],
+    },
   alternates: {
     canonical: '/client-portfolio',
   },
@@ -95,7 +96,7 @@ export default function ClientPortfolioPage() {
               >
                 <Image
                   src={`/clients/${logo}`}
-                  alt={`Client logo ${index + 1}`}
+                  alt={`Green Ship Technologies client logo ${index + 1}`}
                   width={160}
                   height={160}
                   loading={index < 18 ? 'eager' : 'lazy'}

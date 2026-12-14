@@ -423,6 +423,182 @@ export const subItemDetails: ServiceDetail[] = [
       },
     ],
   },
+  {
+    "slug": "panama-flag-registration",
+    "parentSlug": "flag-registration-services",
+    "title": "Panama Flag Registration",
+    "heroText": "Expert assistance registering your vessel under the Panama flag — from document preparation to final registration.",
+    "heroImage": "/services/Service6.webp",
+    "icon": "Flag",
+    "intro": "Panama's registry is administered by the Panama Maritime Authority (AMP) and is one of the oldest open registries, established in 1917. It is among the largest ship registries in the world, which gives owners a well-known flag with a long track record with charterers, banks and insurers. Green Ship Technologies assists shipowners and operators in India, the Middle East, the Far East and Europe with the complete Panama registration process: choosing the right registration route, preparing and checking the documents, liaising with the registry and following the application through to issue of the registration documents.",
+    "sections": [
+      {
+        "heading": "Our Panama Registration Support",
+        "items": [
+          {
+            "title": "Flag Suitability Check",
+            "description": "We review your vessel type, age, class, trading pattern and ownership structure against Panama registry requirements, and tell you early if another flag would suit better."
+          },
+          {
+            "title": "Document Preparation",
+            "description": "We prepare and check the application forms, declarations and supporting documents — evidence of ownership, deletion certificate from the previous registry (where applicable), tonnage and class documents — so submissions are complete first time."
+          },
+          {
+            "title": "Compliance Verification",
+            "description": "We verify the vessel's statutory and class certificates and safety documentation against the Panama registry's current requirements before submission, reducing delays and rejections."
+          },
+          {
+            "title": "Registry Liaison",
+            "description": "We communicate with the Panama Maritime Authority on your behalf, answer queries quickly and keep you updated on the status of the application."
+          },
+          {
+            "title": "Flag Change & Reflagging",
+            "description": "Moving an existing vessel to the Panama flag involves deleting it from its current registry and coordinating mortgagee consents where applicable. We manage the sequence so the vessel is not left unflagged."
+          },
+          {
+            "title": "Post-Registration Support",
+            "description": "We help with ongoing compliance — certificate renewals, surveys and flag-state inspections — so the vessel stays in good standing with the flag."
+          }
+        ]
+      },
+      {
+        "heading": "Who Chooses the Panama Flag?",
+        "body": "Owners of bulk carriers, tankers, container ships, offshore support vessels and general cargo ships who want a widely accepted flag and flexibility on ownership structure. Registry requirements, fees and procedures change over time, so we always confirm current rules with the registry before you commit."
+      }
+    ]
+  },
+  {
+    "slug": "liberia-flag-registration",
+    "parentSlug": "flag-registration-services",
+    "title": "Liberia Flag Registration",
+    "heroText": "Expert assistance registering your vessel under the Liberia flag — from document preparation to final registration.",
+    "heroImage": "/services/Service6.webp",
+    "icon": "Flag",
+    "intro": "The Liberian ship registry is operated through the Liberian International Ship & Corporate Registry (LISCR) and is one of the largest open registries globally. It is known for round-the-clock registry support and efficient registration processes. Green Ship Technologies assists shipowners and operators in India, the Middle East, the Far East and Europe with the complete Liberia registration process: choosing the right registration route, preparing and checking the documents, liaising with the registry and following the application through to issue of the registration documents.",
+    "sections": [
+      {
+        "heading": "Our Liberia Registration Support",
+        "items": [
+          {
+            "title": "Flag Suitability Check",
+            "description": "We review your vessel type, age, class, trading pattern and ownership structure against Liberia registry requirements, and tell you early if another flag would suit better."
+          },
+          {
+            "title": "Document Preparation",
+            "description": "We prepare and check the application forms, declarations and supporting documents — evidence of ownership, deletion certificate from the previous registry (where applicable), tonnage and class documents — so submissions are complete first time."
+          },
+          {
+            "title": "Compliance Verification",
+            "description": "We verify the vessel's statutory and class certificates and safety documentation against the Liberia registry's current requirements before submission, reducing delays and rejections."
+          },
+          {
+            "title": "Registry Liaison",
+            "description": "We communicate with the LISCR on your behalf, answer queries quickly and keep you updated on the status of the application."
+          },
+          {
+            "title": "Flag Change & Reflagging",
+            "description": "Moving an existing vessel to the Liberia flag involves deleting it from its current registry and coordinating mortgagee consents where applicable. We manage the sequence so the vessel is not left unflagged."
+          },
+          {
+            "title": "Post-Registration Support",
+            "description": "We help with ongoing compliance — certificate renewals, surveys and flag-state inspections — so the vessel stays in good standing with the flag."
+          }
+        ]
+      },
+      {
+        "heading": "Who Chooses the Liberia Flag?",
+        "body": "Owners of tankers, bulk carriers, container ships and offshore vessels who value responsive registry support and a flag widely accepted by financiers and charterers. Registry requirements, fees and procedures change over time, so we always confirm current rules with the registry before you commit."
+      }
+    ]
+  },
+  {
+    "slug": "palau-flag-registration",
+    "parentSlug": "flag-registration-services",
+    "title": "Palau Flag Registration",
+    "heroText": "Expert assistance registering your vessel under the Palau flag — from document preparation to final registration.",
+    "heroImage": "/services/Service6.webp",
+    "icon": "Flag",
+    "intro": "The Palau International Ship Registry is an open registry that registers seagoing vessels of many types, including offshore support vessels, tugs and general cargo ships, for owners seeking a flexible, service-oriented flag. Green Ship Technologies assists shipowners and operators in India, the Middle East, the Far East and Europe with the complete Palau registration process: choosing the right registration route, preparing and checking the documents, liaising with the registry and following the application through to issue of the registration documents.",
+    "sections": [
+      {
+        "heading": "Our Palau Registration Support",
+        "items": [
+          {
+            "title": "Flag Suitability Check",
+            "description": "We review your vessel type, age, class, trading pattern and ownership structure against Palau registry requirements, and tell you early if another flag would suit better."
+          },
+          {
+            "title": "Document Preparation",
+            "description": "We prepare and check the application forms, declarations and supporting documents — evidence of ownership, deletion certificate from the previous registry (where applicable), tonnage and class documents — so submissions are complete first time."
+          },
+          {
+            "title": "Compliance Verification",
+            "description": "We verify the vessel's statutory and class certificates and safety documentation against the Palau registry's current requirements before submission, reducing delays and rejections."
+          },
+          {
+            "title": "Registry Liaison",
+            "description": "We communicate with the Palau International Ship Registry on your behalf, answer queries quickly and keep you updated on the status of the application."
+          },
+          {
+            "title": "Flag Change & Reflagging",
+            "description": "Moving an existing vessel to the Palau flag involves deleting it from its current registry and coordinating mortgagee consents where applicable. We manage the sequence so the vessel is not left unflagged."
+          },
+          {
+            "title": "Post-Registration Support",
+            "description": "We help with ongoing compliance — certificate renewals, surveys and flag-state inspections — so the vessel stays in good standing with the flag."
+          }
+        ]
+      },
+      {
+        "heading": "Who Chooses the Palau Flag?",
+        "body": "Owners of offshore, coastal and general cargo vessels looking for an alternative open registry with a straightforward registration route. Registry requirements, fees and procedures change over time, so we always confirm current rules with the registry before you commit."
+      }
+    ]
+  },
+  {
+    "slug": "st-kitts-nevis-flag-registration",
+    "parentSlug": "flag-registration-services",
+    "title": "St. Kitts & Nevis Flag Registration",
+    "heroText": "Expert assistance registering your vessel under the St. Kitts & Nevis flag — from document preparation to final registration.",
+    "heroImage": "/services/Service6.webp",
+    "icon": "Flag",
+    "intro": "St. Kitts & Nevis operates an international ship registry that is popular with owners of offshore support vessels, tugs and cargo ships who want an affordable open registry. Green Ship Technologies assists shipowners and operators in India, the Middle East, the Far East and Europe with the complete St. Kitts & Nevis registration process: choosing the right registration route, preparing and checking the documents, liaising with the registry and following the application through to issue of the registration documents.",
+    "sections": [
+      {
+        "heading": "Our St. Kitts & Nevis Registration Support",
+        "items": [
+          {
+            "title": "Flag Suitability Check",
+            "description": "We review your vessel type, age, class, trading pattern and ownership structure against St. Kitts & Nevis registry requirements, and tell you early if another flag would suit better."
+          },
+          {
+            "title": "Document Preparation",
+            "description": "We prepare and check the application forms, declarations and supporting documents — evidence of ownership, deletion certificate from the previous registry (where applicable), tonnage and class documents — so submissions are complete first time."
+          },
+          {
+            "title": "Compliance Verification",
+            "description": "We verify the vessel's statutory and class certificates and safety documentation against the St. Kitts & Nevis registry's current requirements before submission, reducing delays and rejections."
+          },
+          {
+            "title": "Registry Liaison",
+            "description": "We communicate with the St. Kitts & Nevis International Ship Registry on your behalf, answer queries quickly and keep you updated on the status of the application."
+          },
+          {
+            "title": "Flag Change & Reflagging",
+            "description": "Moving an existing vessel to the St. Kitts & Nevis flag involves deleting it from its current registry and coordinating mortgagee consents where applicable. We manage the sequence so the vessel is not left unflagged."
+          },
+          {
+            "title": "Post-Registration Support",
+            "description": "We help with ongoing compliance — certificate renewals, surveys and flag-state inspections — so the vessel stays in good standing with the flag."
+          }
+        ]
+      },
+      {
+        "heading": "Who Chooses the St. Kitts & Nevis Flag?",
+        "body": "Owners and managers of offshore, coastal and tramp vessels who want an affordable open registry. Registry requirements, fees and procedures change over time, so we always confirm current rules with the registry before you commit."
+      }
+    ]
+  },
 ];
 
 export const serviceDetails: ServiceDetail[] = [

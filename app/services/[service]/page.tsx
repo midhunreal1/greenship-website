@@ -13,7 +13,7 @@ import { services } from '@/data/services';
 import { products } from '@/data/products';
 import ProductTabs from '@/components/ProductTabs';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 const serviceSeoMeta: Record<string, { title: string; description: string }> = {
   'marine-software-services': {
@@ -64,6 +64,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title,
       description,
       url: `${siteUrl}/services/${service}`,
+      images: ['/opengraph-image'],
     },
     alternates: {
       canonical: `/services/${service}`,
@@ -85,7 +86,7 @@ export default async function ServiceDetailPage({ params }: Props) {
     '@type': 'Service',
     name: detail.title,
     description: detail.intro.substring(0, 160),
-    provider: { '@type': 'Organization', name: 'Green Ship Technologies', url: siteUrl },
+    provider: { '@id': `${siteUrl}/#organization` },
     url: `${siteUrl}/services/${service}`,
     serviceType: detail.title,
     areaServed: ['India', 'Middle East', 'Far East', 'Europe'],

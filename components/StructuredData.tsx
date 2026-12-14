@@ -1,7 +1,7 @@
 import Script from 'next/script';
 import { companyInfo, contactInfo, socialMedia } from '@/data/company';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 const organizationSchema = {
   '@context': 'https://schema.org',
@@ -12,13 +12,23 @@ const organizationSchema = {
   url: siteUrl,
   logo: {
     '@type': 'ImageObject',
-    url: `${siteUrl}/logo.png`,
-    width: 200,
-    height: 200,
+    url: `${siteUrl}/android-chrome-192x192.png`,
+    width: 192,
+    height: 192,
   },
-  image: `${siteUrl}/og-image.jpg`,
+  image: `${siteUrl}/opengraph-image`,
   description: 'Green Ship Technologies is a leading maritime service provider established in 2009 in Navi Mumbai, India. We specialise in Ecoloadmaster stability software, ship design & naval architecture, IHM surveys, class & statutory surveys, flag registration (Panama, Liberia, Palau), offshore engineering, floating solar system design, and ship broking & chartering.',
   foundingDate: '2009',
+  priceRange: '$$',
+  hasMap: contactInfo.mapUrl,
+  openingHoursSpecification: [
+    {
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+      opens: '09:00',
+      closes: '18:00',
+    },
+  ],
   numberOfEmployees: { '@type': 'QuantitativeValue', minValue: 50 },
   email: contactInfo.email,
   telephone: contactInfo.phone,
@@ -94,7 +104,6 @@ const organizationSchema = {
   ],
   sameAs: [
     ...socialMedia.map((s) => s.url),
-    'https://www.google.com/maps/place/Green+Ship+Technologies',
   ],
   contactPoint: [
     {
@@ -125,50 +134,11 @@ const websiteSchema = {
   inLanguage: 'en',
 };
 
-const localBusinessSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ProfessionalService',
-  '@id': `${siteUrl}/#localbusiness`,
-  name: companyInfo.name,
-  image: `${siteUrl}/og-image.jpg`,
-  url: siteUrl,
-  telephone: contactInfo.phone,
-  email: contactInfo.email,
-  priceRange: '$$',
-  currenciesAccepted: 'INR, USD',
-  paymentAccepted: 'Cash, Bank Transfer',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: 'A-303, 3rd Floor, The Great Eastern Summit, Plot No - 56, Sector - 15',
-    addressLocality: 'CBD Belapur, Navi Mumbai',
-    addressRegion: 'Maharashtra',
-    postalCode: '400614',
-    addressCountry: 'IN',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 19.0176, longitude: 73.0286 },
-  openingHoursSpecification: [
-    {
-      '@type': 'OpeningHoursSpecification',
-      dayOfWeek: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
-      opens: '09:00',
-      closes: '18:00',
-    },
-  ],
-  hasMap: contactInfo.mapUrl,
-  aggregateRating: {
-    '@type': 'AggregateRating',
-    ratingValue: '4.8',
-    reviewCount: '47',
-    bestRating: '5',
-  },
-};
-
 export default function StructuredData() {
   return (
     <>
       <Script id="organization-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }} />
       <Script id="website-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }} />
-      <Script id="localbusiness-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(localBusinessSchema) }} />
     </>
   );
 }

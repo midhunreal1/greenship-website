@@ -9,15 +9,41 @@ import Icon from '@/components/Icon';
 import Button from '@/components/Button';
 import Section from '@/components/Section';
 import ProductTabs from '@/components/ProductTabs';
+import BrochureDownload from '@/components/BrochureDownload';
+import SoftwareEnquirySlideIn from '@/components/SoftwareEnquirySlideIn';
 import { services } from '@/data/services';
 import { subItemDetails } from '@/data/serviceDetails';
 import { products } from '@/data/products';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 type Faq = { q: string; a: string };
 
 const subitemFaqs: Record<string, Faq[]> = {
+  "panama-flag-registration": [
+    { q: "How do I register a ship under the Panama flag from India?", a: "Registration is handled through the Panama registry or its authorised offices. Green Ship Technologies prepares the application and supporting documents, verifies the vessel's certificates, and coordinates with the registry on your behalf. Contact us with the vessel details and we will confirm the exact route and document list for your case." },
+    { q: "What documents are usually required for Panama registration?", a: "Typically evidence of ownership (bill of sale or builder's certificate), a deletion certificate from the previous registry for second-hand vessels, tonnage and class certificates, and company and ownership documents. The exact list depends on the vessel and the registration type, and we confirm it against current registry requirements." },
+    { q: "Can an existing vessel change to the Panama flag?", a: "Yes. Reflagging involves deleting the vessel from its current registry, obtaining any required mortgagee consents, and completing registration with the new flag. We manage the sequence so that the vessel is never left without a valid flag." },
+    { q: "Is the Panama flag right for my vessel?", a: "It depends on vessel type and age, trading area, charterer and financier requirements, and port state control performance. We review these factors with you before recommending a flag, and will tell you if another registry would be a better fit." },
+  ],
+  "liberia-flag-registration": [
+    { q: "How do I register a ship under the Liberia flag from India?", a: "Registration is handled through the Liberia registry or its authorised offices. Green Ship Technologies prepares the application and supporting documents, verifies the vessel's certificates, and coordinates with the registry on your behalf. Contact us with the vessel details and we will confirm the exact route and document list for your case." },
+    { q: "What documents are usually required for Liberia registration?", a: "Typically evidence of ownership (bill of sale or builder's certificate), a deletion certificate from the previous registry for second-hand vessels, tonnage and class certificates, and company and ownership documents. The exact list depends on the vessel and the registration type, and we confirm it against current registry requirements." },
+    { q: "Can an existing vessel change to the Liberia flag?", a: "Yes. Reflagging involves deleting the vessel from its current registry, obtaining any required mortgagee consents, and completing registration with the new flag. We manage the sequence so that the vessel is never left without a valid flag." },
+    { q: "Is the Liberia flag right for my vessel?", a: "It depends on vessel type and age, trading area, charterer and financier requirements, and port state control performance. We review these factors with you before recommending a flag, and will tell you if another registry would be a better fit." },
+  ],
+  "palau-flag-registration": [
+    { q: "How do I register a ship under the Palau flag from India?", a: "Registration is handled through the Palau registry or its authorised offices. Green Ship Technologies prepares the application and supporting documents, verifies the vessel's certificates, and coordinates with the registry on your behalf. Contact us with the vessel details and we will confirm the exact route and document list for your case." },
+    { q: "What documents are usually required for Palau registration?", a: "Typically evidence of ownership (bill of sale or builder's certificate), a deletion certificate from the previous registry for second-hand vessels, tonnage and class certificates, and company and ownership documents. The exact list depends on the vessel and the registration type, and we confirm it against current registry requirements." },
+    { q: "Can an existing vessel change to the Palau flag?", a: "Yes. Reflagging involves deleting the vessel from its current registry, obtaining any required mortgagee consents, and completing registration with the new flag. We manage the sequence so that the vessel is never left without a valid flag." },
+    { q: "Is the Palau flag right for my vessel?", a: "It depends on vessel type and age, trading area, charterer and financier requirements, and port state control performance. We review these factors with you before recommending a flag, and will tell you if another registry would be a better fit." },
+  ],
+  "st-kitts-nevis-flag-registration": [
+    { q: "How do I register a ship under the St. Kitts & Nevis flag from India?", a: "Registration is handled through the St. Kitts & Nevis registry or its authorised offices. Green Ship Technologies prepares the application and supporting documents, verifies the vessel's certificates, and coordinates with the registry on your behalf. Contact us with the vessel details and we will confirm the exact route and document list for your case." },
+    { q: "What documents are usually required for St. Kitts & Nevis registration?", a: "Typically evidence of ownership (bill of sale or builder's certificate), a deletion certificate from the previous registry for second-hand vessels, tonnage and class certificates, and company and ownership documents. The exact list depends on the vessel and the registration type, and we confirm it against current registry requirements." },
+    { q: "Can an existing vessel change to the St. Kitts & Nevis flag?", a: "Yes. Reflagging involves deleting the vessel from its current registry, obtaining any required mortgagee consents, and completing registration with the new flag. We manage the sequence so that the vessel is never left without a valid flag." },
+    { q: "Is the St. Kitts & Nevis flag right for my vessel?", a: "It depends on vessel type and age, trading area, charterer and financier requirements, and port state control performance. We review these factors with you before recommending a flag, and will tell you if another registry would be a better fit." },
+  ],
   'ecoloadmaster': [
     { q: 'What is a loadicator software for ships?', a: 'A loadicator (or loading computer) is onboard stability software that calculates vessel stability, trim, stress, and load conditions in real time. Ecoloadmaster by Green Ship Technologies is an advanced loadicator delivering class-compliant stability calculations for all vessel types.' },
     { q: 'Which vessel types does Ecoloadmaster support?', a: 'Ecoloadmaster supports bulk carriers, tankers, container ships, general cargo vessels, offshore support vessels, and more. Each installation is customised to the vessel\'s approved stability booklet.' },
@@ -46,6 +72,9 @@ const subitemFaqs: Record<string, Faq[]> = {
     { q: 'What is sea fastening analysis for marine transportation?', a: 'Sea fastening analysis determines the structural requirements for securing cargo (modules, equipment, structures) on a transport vessel for an ocean voyage, complying with marine warranty surveyor and classification society requirements.' },
   ],
   'ihm-surveys': [
+    { q: "When is the IHM deadline for existing ships?", a: "The Hong Kong Convention entered into force on 26 June 2025. Existing ships must have an IHM Part I that complies with the convention by 26 June 2030, or before going for recycling if that is earlier. Many owners start well in advance because sampling and documentation take weeks and vessels must be available for an onboard survey." },
+    { q: "Do I need an IHM for the EU Ship Recycling Regulation as well?", a: "Ships flying an EU member state flag, and ships calling at EU ports or anchorages, are covered by the EU Ship Recycling Regulation (EU) No 1257/2013, which also requires an Inventory of Hazardous Materials. We can prepare an IHM Part I that supports both frameworks \u2014 confirm your vessel's flag, class and trading pattern with us." },
+    { q: "What does the IHM Part I process involve for an existing ship?", a: "A document review of drawings and manuals, an onboard visual check and sampling of suspect materials, laboratory analysis, compilation of the IHM Part I report, and submission to the flag state or recognised organisation for approval and certification." },
     { q: 'What is an IHM survey and why is it required?', a: 'An Inventory of Hazardous Materials (IHM) survey is a systematic inspection of a ship\'s structure and equipment to identify and document materials containing substances such as asbestos, PCBs, and heavy metals. It is required under the Hong Kong Convention for Safe and Environmentally Sound Recycling of Ships and is increasingly mandated by flag states, port states, and charterers.' },
     { q: 'Is IHM mandatory for all ships?', a: 'IHM is mandatory for ships over 500 GT engaged in international voyages under the Hong Kong Convention. Many flag states, P&I clubs, and major charterers now require IHM compliance as part of their due diligence and ESG requirements, regardless of convention ratification.' },
     { q: 'Who is approved to conduct IHM surveys in India?', a: 'Green Ship Technologies is approved by IRS (Indian Register of Shipping) and ABS (American Bureau of Shipping) to conduct IHM surveys. Our IHM specialists perform onboard inspections, documentation review, and provide complete IHM certification.' },
@@ -134,6 +163,22 @@ const subitemHowTo: Record<string, HowTo> = {
 };
 
 const subitemSeoMeta: Record<string, { title: string; description: string }> = {
+  "panama-flag-registration": {
+    title: "Panama Flag Registration Services India | Register a Ship Under the Panama Flag",
+    description: "Register your vessel under the Panama flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
+  },
+  "liberia-flag-registration": {
+    title: "Liberia Flag Registration Services India | Register a Ship Under the Liberia Flag",
+    description: "Register your vessel under the Liberia flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
+  },
+  "palau-flag-registration": {
+    title: "Palau Flag Registration Services India | Register a Ship Under the Palau Flag",
+    description: "Register your vessel under the Palau flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
+  },
+  "st-kitts-nevis-flag-registration": {
+    title: "St. Kitts & Nevis Flag Registration Services India | Register a Ship Under the St. Kitts & Nevis Flag",
+    description: "Register your vessel under the St. Kitts & Nevis flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
+  },
   'ecoloadmaster': {
     title: 'Ecoloadmaster Loadicator Software | Vessel Stability, Trim & Load Monitoring',
     description: 'Ecoloadmaster — advanced loadicator software for real-time vessel stability calculations, load monitoring, trim optimization, and stress analysis. Trusted by commercial shipping fleets and offshore vessels worldwide.',
@@ -267,11 +312,23 @@ export default async function SubItemPage({ params }: Props) {
     '@type': 'Service',
     name: subItem.title,
     description: subItem.description,
-    provider: { '@type': 'Organization', name: 'Green Ship Technologies', url: siteUrl },
+    provider: { '@id': `${siteUrl}/#organization` },
     url: `${siteUrl}/services/${serviceSlug}/${subitemSlug}`,
     serviceType: subItem.title,
     areaServed: ['India', 'Middle East', 'Far East', 'Europe'],
   };
+
+  const softwareSchema = subitemSlug === 'ecoloadmaster' ? {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Ecoloadmaster',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Ship loading computer / stability software',
+    operatingSystem: 'Windows',
+    description: subItem.description,
+    url: `${siteUrl}/services/${serviceSlug}/${subitemSlug}`,
+    publisher: { '@id': `${siteUrl}/#organization` },
+  } : null;
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -288,9 +345,11 @@ export default async function SubItemPage({ params }: Props) {
     <>
       <Script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
+      {softwareSchema && <Script id="software-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />}
       {faqSchema && <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       {howToSchema && <Script id="howto-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />}
       <Navbar />
+      {serviceSlug === 'marine-software-services' && <SoftwareEnquirySlideIn productName={subItem.title} />}
       <main>
         {/* Hero */}
         <section className="relative bg-[#0a1e3c] text-white overflow-hidden">
@@ -331,14 +390,12 @@ export default async function SubItemPage({ params }: Props) {
                     <Icon name="ArrowRight" size={18} className="ml-2" />
                   </Button>
                   {subitemSlug === 'ecoloadmaster' && (
-                    <a
-                      href="/brochures/ELM%20PROFILE.pdf"
-                      download="Ecoloadmaster Profile.pdf"
+                    <BrochureDownload
+                      file="/brochures/ELM%20PROFILE.pdf"
+                      filename="Ecoloadmaster Profile.pdf"
+                      brochureName="Ecoloadmaster Profile"
                       className="inline-flex items-center justify-center gap-2 border border-white/40 text-white px-6 py-3 rounded-lg hover:bg-white/10 transition-colors text-base font-semibold whitespace-nowrap"
-                    >
-                      <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
-                      Download Brochure
-                    </a>
+                    />
                   )}
                 </div>
               </div>

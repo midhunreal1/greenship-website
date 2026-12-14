@@ -9,7 +9,7 @@ import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 import { blogPosts } from '@/data/blog';
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://greenshiptech.com';
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 interface Props {
   params: Promise<{ slug: string }>;
@@ -48,6 +48,15 @@ const categoryColors: Record<string, string> = {
   'Survey & Certification':'bg-teal-100 text-teal-800',
 };
 
+// Maps a post category to the service page it should link to (internal linking for SEO).
+const categoryService: Record<string, { href: string; label: string }> = {
+  'Marine Software':        { href: '/services/marine-software-services/ecoloadmaster', label: 'Ecoloadmaster loadicator software' },
+  'Flag Registration':      { href: '/services/flag-registration-services', label: 'Flag registration services' },
+  'Ship Design':            { href: '/services/ship-design-engineering/retrofit-conversion', label: 'Ship design, retrofit & conversion engineering' },
+  'Renewable Energy':       { href: '/services/renewable-energy-oil-gas', label: 'Renewable energy & offshore engineering' },
+  'Survey & Certification': { href: '/services/survey-certification', label: 'Survey & certification services' },
+};
+
 export default async function BlogPostPage({ params }: Props) {
   const { slug } = await params;
   const post = blogPosts.find((p) => p.slug === slug);
@@ -55,15 +64,21 @@ export default async function BlogPostPage({ params }: Props) {
 
   const related = blogPosts.filter((p) => p.slug !== slug).slice(0, 3);
 
+  const parsedDate = new Date(post.publishedDate);
+  const isoDate = isNaN(parsedDate.getTime()) ? post.publishedDate : parsedDate.toISOString().slice(0, 10);
+  const relatedService = categoryService[post.category];
+
   const blogPostingSchema = {
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
     headline: post.title,
     description: post.metaDescription,
     image: post.image.startsWith('http') ? post.image : `${siteUrl}${post.image}`,
-    datePublished: post.publishedDate,
-    author: { '@type': 'Organization', name: post.author, url: siteUrl },
-    publisher: { '@type': 'Organization', name: 'Green Ship Technologies', logo: { '@type': 'ImageObject', url: `${siteUrl}/logo.svg` } },
+    datePublished: isoDate,
+    dateModified: isoDate,
+    mainEntityOfPage: { '@type': 'WebPage', '@id': `${siteUrl}/blog/${post.slug}` },
+    author: { '@id': `${siteUrl}/#organization` },
+    publisher: { '@id': `${siteUrl}/#organization` },
     url: `${siteUrl}/blog/${post.slug}`,
     keywords: post.tags.join(', '),
     articleSection: post.category,
@@ -153,6 +168,15 @@ export default async function BlogPostPage({ params }: Props) {
               return null;
             })}
           </article>
+
+          {relatedService && (
+            <p className="mt-8 text-sm text-gray-700">
+              Related service:{' '}
+              <Link href={relatedService.href} className="font-semibold text-teal-dark hover:underline">
+                {relatedService.label} →
+              </Link>
+            </p>
+          )}
 
           {/* Tags */}
           <div className="flex flex-wrap gap-2 mt-8 pt-6 border-t border-gray-100">
