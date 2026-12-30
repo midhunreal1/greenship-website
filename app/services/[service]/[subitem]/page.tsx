@@ -14,6 +14,7 @@ import SoftwareEnquirySlideIn from '@/components/SoftwareEnquirySlideIn';
 import { services } from '@/data/services';
 import { subItemDetails } from '@/data/serviceDetails';
 import { products } from '@/data/products';
+import { ecoloadmasterSeo, ECOLOADMASTER_SLUG } from '@/data/seo';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
@@ -44,12 +45,7 @@ const subitemFaqs: Record<string, Faq[]> = {
     { q: "Can an existing vessel change to the St. Kitts & Nevis flag?", a: "Yes. Reflagging involves deleting the vessel from its current registry, obtaining any required mortgagee consents, and completing registration with the new flag. We manage the sequence so that the vessel is never left without a valid flag." },
     { q: "Is the St. Kitts & Nevis flag right for my vessel?", a: "It depends on vessel type and age, trading area, charterer and financier requirements, and port state control performance. We review these factors with you before recommending a flag, and will tell you if another registry would be a better fit." },
   ],
-  'ecoloadmaster': [
-    { q: 'What is a loadicator software for ships?', a: 'A loadicator (or loading computer) is onboard stability software that calculates vessel stability, trim, stress, and load conditions in real time. Ecoloadmaster by Green Ship Technologies is an advanced loadicator delivering class-compliant stability calculations for all vessel types.' },
-    { q: 'Which vessel types does Ecoloadmaster support?', a: 'Ecoloadmaster supports bulk carriers, tankers, container ships, general cargo vessels, offshore support vessels, and more. Each installation is customised to the vessel\'s approved stability booklet.' },
-    { q: 'Is Ecoloadmaster loading computer software class approved?', a: 'Yes. Ecoloadmaster is developed in accordance with classification society requirements and can be submitted for class approval for vessels that require an approved loading computer under their flag or class rules.' },
-    { q: 'How is Ecoloadmaster installed on a vessel?', a: 'Ecoloadmaster is installed on the ship\'s bridge computer or a dedicated PC. Our team handles remote or onsite installation, calibration to the vessel\'s stability booklet, and crew training.' },
-  ],
+  [ECOLOADMASTER_SLUG]: ecoloadmasterSeo.faqs,
   'marine-custom-software-development': [
     { q: 'What types of custom maritime software can Green Ship Technologies develop?', a: 'We develop fleet management systems, voyage planning & optimization tools, planned maintenance systems (PMS), document management platforms, port & cargo operations software, and API integrations with third-party maritime systems.' },
     { q: 'Can you develop a planned maintenance system (PMS) for ships?', a: 'Yes. Our custom PMS solutions are aligned with class survey requirements and include scheduled maintenance tracking, spares management, defect reporting, and compliance documentation.' },
@@ -164,71 +160,71 @@ const subitemHowTo: Record<string, HowTo> = {
 
 const subitemSeoMeta: Record<string, { title: string; description: string }> = {
   "panama-flag-registration": {
-    title: "Panama Flag Registration Services India | Register a Ship Under the Panama Flag",
+    title: "Panama Flag Registration Services, India",
     description: "Register your vessel under the Panama flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
   },
   "liberia-flag-registration": {
-    title: "Liberia Flag Registration Services India | Register a Ship Under the Liberia Flag",
+    title: "Liberia Flag Registration Services, India",
     description: "Register your vessel under the Liberia flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
   },
   "palau-flag-registration": {
-    title: "Palau Flag Registration Services India | Register a Ship Under the Palau Flag",
+    title: "Palau Flag Registration Services, India",
     description: "Register your vessel under the Palau flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
   },
   "st-kitts-nevis-flag-registration": {
-    title: "St. Kitts & Nevis Flag Registration Services India | Register a Ship Under the St. Kitts & Nevis Flag",
+    title: "St. Kitts & Nevis Flag Registration, India",
     description: "Register your vessel under the St. Kitts & Nevis flag. Green Ship Technologies manages flag selection, document preparation, compliance checks and registry liaison for shipowners in India and worldwide.",
   },
-  'ecoloadmaster': {
-    title: 'Ecoloadmaster Loadicator Software | Vessel Stability, Trim & Load Monitoring',
-    description: 'Ecoloadmaster — advanced loadicator software for real-time vessel stability calculations, load monitoring, trim optimization, and stress analysis. Trusted by commercial shipping fleets and offshore vessels worldwide.',
+  [ECOLOADMASTER_SLUG]: {
+    title: ecoloadmasterSeo.metaTitle,
+    description: ecoloadmasterSeo.metaDescription,
   },
   'marine-custom-software-development': {
-    title: 'Marine Custom Software Development | Fleet Management, PMS & Compliance Systems',
+    title: 'Custom Maritime Software Development',
     description: 'Bespoke maritime software development — fleet management systems, voyage planning & optimization tools, planned maintenance systems (PMS), document management & API integration for shipowners and operators.',
   },
   'ship-design': {
-    title: 'Ship Design Services | New Builds, Conversions & Modifications | Naval Architecture',
+    title: 'Ship Design Services & Naval Architecture',
     description: 'Professional ship design services by experienced naval architects — new vessel builds, ship conversions & modifications for offshore, commercial, and defence vessels. Specialized marine engineering software used throughout.',
   },
   'retrofit-conversion': {
-    title: 'Retrofit & Conversion Engineering | BWTS & Scrubber Installation | Class Approval',
+    title: 'BWTS & Scrubber Retrofit Engineering',
     description: 'Ship retrofit & conversion engineering — BWTS installation (BWM Convention D-2 compliance), scrubber/EGCS installation, vessel feasibility inspections, 3D laser scanning, class approval drawings & installation assistance.',
   },
   'offshore-engineering': {
-    title: 'Offshore Engineering | MODU Services, Mooring Analysis & Structural Stability',
+    title: 'Offshore Engineering: MODU, Mooring, Stability',
     description: 'Comprehensive offshore engineering — MODU & self-elevating platform services, mooring & motion analysis, pipe/cable lay analysis, installation & modification studies, structural stability analysis, and towage & sea fastening.',
   },
   'floating-solar-system-design': {
-    title: 'Floating Solar System Design | Offshore PV Engineering | Marine Renewable Energy',
+    title: 'Floating Solar System Design & Engineering',
     description: 'Custom floating solar PV system design for water bodies — site assessment, floatation & anchoring engineering, panel orientation optimization, and environmental impact assessment for lakes, reservoirs & offshore areas.',
   },
   'wind-farm-engineering-support': {
-    title: 'Wind Farm Engineering Support | Offshore & Onshore Wind Energy Engineering',
+    title: 'Offshore & Floating Wind Engineering Support',
     description: 'Full-scope wind farm engineering — site assessment & selection, turbine & layout optimization, foundation design, electrical system & grid connection design, and long-term monitoring & maintenance planning.',
   },
   'ihm-surveys': {
-    title: 'IHM Survey Services | Hong Kong Convention Compliance | IRS & ABS Approved',
+    title: 'IHM Survey Services (IRS & ABS Approved)',
     description: 'IRS and ABS approved Inventory of Hazardous Materials (IHM) survey services for Hong Kong Convention compliance — onboard inventory compilation, documentation review, risk assessment & full IHM certification support.',
   },
   'marine-surveys': {
-    title: 'Marine Survey Services | Pre-Purchase, Condition, Bunker, Draft & Damage Surveys',
+    title: 'Marine Surveys: Pre-Purchase, Condition, Draft',
     description: 'Comprehensive marine survey services — pre-purchase surveys, condition surveys, on/off hire surveys, towage surveys, damage surveys, bunker quantity & quality surveys, draft surveys & vessel feasibility surveys.',
   },
   'class-statutory-surveys': {
-    title: 'Class & Statutory Surveys | SOLAS, MARPOL & Flag State Compliance | Green Ship Technologies',
+    title: 'Class & Statutory Surveys (SOLAS, MARPOL)',
     description: 'Class and statutory surveys by qualified surveyors — structural integrity inspections, comprehensive SOLAS & MARPOL compliance verification, flag state requirements, and port state control readiness assessments.',
   },
   'flag-state-inspections': {
-    title: 'Flag State Inspection Services | Vessel Regulatory Compliance | Green Ship Technologies',
+    title: 'Flag State Inspection & PSC Preparation',
     description: 'Comprehensive flag state inspection services — regulatory compliance verification, safety & environmental compliance assessment, vessel documentation review, risk identification & expert maritime consultation.',
   },
   'sale-purchase-brokering': {
-    title: 'Ship Sale & Purchase Brokering | Vessel S&P Transactions | Green Ship Technologies',
+    title: 'Ship Sale & Purchase Brokering',
     description: 'Expert ship sale & purchase brokerage — comprehensive market analysis & vessel valuation, negotiation support, and end-to-end transaction management for buyers and sellers across global maritime markets.',
   },
   'chartering-brokers': {
-    title: 'Ship Chartering Brokers | Voyage, Time & Bareboat Charter | Green Ship Technologies',
+    title: 'Ship Chartering Brokers: Voyage, Time, Bareboat',
     description: 'Professional ship chartering services — voyage charter, time charter & bareboat charter arrangements with post-fixture management, freight market intelligence, charter party drafting & claims support.',
   },
 };
@@ -252,7 +248,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   if (!parentService || !subItem) return {};
   const detail = subItemDetails.find((d) => d.slug === subitemSlug && (!d.parentSlug || d.parentSlug === serviceSlug));
   const seo = subitemSeoMeta[subitemSlug];
-  const title = seo?.title ?? `${subItem.title} | ${parentService.title} | Green Ship Technologies`;
+  const title = seo?.title ?? `${subItem.title} | ${parentService.title}`;
   const description = seo?.description ?? detail?.intro.substring(0, 160) ?? subItem.description ?? `${subItem.title} services by Green Ship Technologies.`;
   return {
     title,
@@ -276,7 +272,7 @@ export default async function SubItemPage({ params }: Props) {
   if (!parentService || !subItem) notFound();
 
   const detail = subItemDetails.find((d) => d.slug === subitemSlug && (!d.parentSlug || d.parentSlug === serviceSlug));
-  const product = products.find((p) => p.slug === subitemSlug);
+  const product = products.find((p) => p.slug === (subitemSlug === ECOLOADMASTER_SLUG ? 'ecoloadmaster' : subitemSlug));
   const relatedSubItems = parentService.subItems?.filter((sub) => sub.slug !== subitemSlug) ?? [];
   const faqs = subitemFaqs[subitemSlug] ?? [];
 
@@ -318,16 +314,45 @@ export default async function SubItemPage({ params }: Props) {
     areaServed: ['India', 'Middle East', 'Far East', 'Europe'],
   };
 
-  const softwareSchema = subitemSlug === 'ecoloadmaster' ? {
+  const isEcoloadmaster = subitemSlug === ECOLOADMASTER_SLUG;
+  const pageUrl = `${siteUrl}/services/${serviceSlug}/${subitemSlug}`;
+  const softwareSchema = isEcoloadmaster ? {
     '@context': 'https://schema.org',
-    '@type': 'SoftwareApplication',
+    '@type': ['SoftwareApplication', 'Product'],
+    '@id': `${pageUrl}#software`,
     name: 'Ecoloadmaster',
+    alternateName: ['Ecoloadmaster loadicator', 'Ecoloadmaster vessel stability software', 'Ecoloadmaster ship loading computer', 'Ecoloadmaster loading computer software'],
     applicationCategory: 'BusinessApplication',
-    applicationSubCategory: 'Ship loading computer / stability software',
+    applicationSubCategory: 'Loadicator / vessel stability software / ship loading computer',
     operatingSystem: 'Windows',
-    description: subItem.description,
-    url: `${siteUrl}/services/${serviceSlug}/${subitemSlug}`,
+    description: ecoloadmasterSeo.answer,
+    url: pageUrl,
+    image: `${siteUrl}/opengraph-image`,
+    brand: { '@type': 'Brand', name: 'Green Ship Technologies' },
+    manufacturer: { '@id': `${siteUrl}/#organization` },
     publisher: { '@id': `${siteUrl}/#organization` },
+    keywords: 'loadicator, loadicator software, ship loadicator, vessel stability software, ship stability software, loading computer, ship loading computer, loading computer software, ship loading software',
+    featureList: products.find((p) => p.slug === 'ecoloadmaster')?.modules ?? [],
+    audience: { '@type': 'Audience', audienceType: 'Shipowners, ship managers, masters and chief officers' },
+  } : null;
+
+  const webPageSchema = isEcoloadmaster ? {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    '@id': pageUrl,
+    url: pageUrl,
+    name: ecoloadmasterSeo.h1,
+    description: ecoloadmasterSeo.metaDescription,
+    isPartOf: { '@id': `${siteUrl}/#website` },
+    about: { '@id': `${pageUrl}#software` },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['[data-speakable]'] },
+  } : null;
+
+  const ecoHowToSchema = isEcoloadmaster ? {
+    '@context': 'https://schema.org',
+    '@type': 'HowTo',
+    name: ecoloadmasterSeo.stepsHeading,
+    step: ecoloadmasterSeo.steps.map((s, i) => ({ '@type': 'HowToStep', position: i + 1, name: s.name, text: s.text })),
   } : null;
 
   const breadcrumbSchema = {
@@ -346,6 +371,8 @@ export default async function SubItemPage({ params }: Props) {
       <Script id="service-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }} />
       <Script id="breadcrumb-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }} />
       {softwareSchema && <Script id="software-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }} />}
+      {webPageSchema && <Script id="webpage-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(webPageSchema) }} />}
+      {ecoHowToSchema && <Script id="eco-howto-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(ecoHowToSchema) }} />}
       {faqSchema && <Script id="faq-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />}
       {howToSchema && <Script id="howto-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }} />}
       <Navbar />
@@ -379,17 +406,17 @@ export default async function SubItemPage({ params }: Props) {
                 </div>
 
                 <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold mb-5 leading-tight">
-                  {subItem.title}
+                  {isEcoloadmaster ? ecoloadmasterSeo.h1 : subItem.title}
                 </h1>
-                {subItem.description && (
-                  <p className="text-white/80 text-lg leading-relaxed mb-8">{subItem.description}</p>
+                {(isEcoloadmaster ? ecoloadmasterSeo.heroDescription : subItem.description) && (
+                  <p className="text-white/80 text-lg leading-relaxed mb-8">{isEcoloadmaster ? ecoloadmasterSeo.heroDescription : subItem.description}</p>
                 )}
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Button href="/contact" size="lg" variant="primary">
                     Get In Touch
                     <Icon name="ArrowRight" size={18} className="ml-2" />
                   </Button>
-                  {subitemSlug === 'ecoloadmaster' && (
+                  {isEcoloadmaster && (
                     <BrochureDownload
                       file="/brochures/ELM%20PROFILE.pdf"
                       filename="Ecoloadmaster Profile.pdf"
@@ -428,10 +455,45 @@ export default async function SubItemPage({ params }: Props) {
         <Section background="white">
           <div className="max-w-4xl mx-auto text-center">
             <p className="text-lg text-gray-600 leading-relaxed">
-              {detail?.intro ?? subItem.description ?? `Green Ship Technologies provides professional ${subItem.title.toLowerCase()} services as part of our comprehensive ${parentService.title.toLowerCase()} offering.`}
+              {(isEcoloadmaster ? ecoloadmasterSeo.intro : undefined) ?? detail?.intro ?? subItem.description ?? `Green Ship Technologies provides professional ${subItem.title.toLowerCase()} services as part of our comprehensive ${parentService.title.toLowerCase()} offering.`}
             </p>
           </div>
         </Section>
+
+        {isEcoloadmaster && (
+          <Section background="grey">
+            <div className="max-w-4xl mx-auto">
+              <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-4">{ecoloadmasterSeo.answerHeading}</h2>
+              <p data-speakable="" className="text-gray-700 text-lg leading-relaxed mb-8">{ecoloadmasterSeo.answer}</p>
+
+              <h3 className="text-xl font-bold text-navy mb-3">Ecoloadmaster at a glance</h3>
+              <dl className="bg-white rounded-xl shadow-sm divide-y divide-gray-100 mb-10">
+                {ecoloadmasterSeo.quickFacts.map((f) => (
+                  <div key={f.label} className="grid grid-cols-1 sm:grid-cols-3 gap-1 sm:gap-4 p-4">
+                    <dt className="font-semibold text-navy text-sm">{f.label}</dt>
+                    <dd className="sm:col-span-2 text-gray-600 text-sm leading-relaxed">{f.value}</dd>
+                  </div>
+                ))}
+              </dl>
+
+              <h3 className="text-xl font-bold text-navy mb-3">{ecoloadmasterSeo.terminologyHeading}</h3>
+              <p className="text-gray-600 leading-relaxed mb-10">{ecoloadmasterSeo.terminology}</p>
+
+              <h3 className="text-xl font-bold text-navy mb-4">{ecoloadmasterSeo.stepsHeading}</h3>
+              <ol className="space-y-3 mb-10">
+                {ecoloadmasterSeo.steps.map((s, i) => (
+                  <li key={s.name} className="flex gap-4 bg-white rounded-xl p-4 shadow-sm">
+                    <span className="shrink-0 w-8 h-8 rounded-full bg-teal/10 text-teal-dark font-bold text-sm flex items-center justify-center">{i + 1}</span>
+                    <div>
+                      <p className="font-semibold text-navy text-sm mb-1">{s.name}</p>
+                      <p className="text-gray-600 text-sm leading-relaxed">{s.text}</p>
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </Section>
+        )}
 
         {/* Product tabs if a product matches this sub-item */}
         {product && (
@@ -593,6 +655,24 @@ export default async function SubItemPage({ params }: Props) {
               </div>
             </div>
           </section>
+        )}
+
+        {isEcoloadmaster && (
+          <Section background="white">
+            <div className="max-w-3xl mx-auto">
+              <h2 className="text-2xl font-bold text-navy mb-4 text-center">Related reading on loadicators and loading computers</h2>
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                {ecoloadmasterSeo.relatedLinks.map((l) => (
+                  <li key={l.href}>
+                    <Link href={l.href} className="flex items-center justify-between gap-2 border border-gray-200 hover:border-teal/40 rounded-xl px-4 py-3 text-sm font-medium text-navy hover:text-teal-dark transition-colors">
+                      {l.label}
+                      <Icon name="ArrowRight" size={14} />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </Section>
         )}
 
         {/* CTA */}

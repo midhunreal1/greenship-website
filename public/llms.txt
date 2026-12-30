@@ -1,0 +1,21 @@
+# Green Ship Technologies
+
+> Green Ship Technologies is a maritime services company in Navi Mumbai, India, established in 2009. It develops Ecoloadmaster, loadicator (vessel stability, ship loading computer) software, and provides ship design and engineering, survey and certification, flag registration, offshore and renewable energy engineering, and ship broking and chartering.
+
+## Key pages
+- [Ecoloadmaster loadicator, vessel stability and ship loading computer software](https://www.greenshiptech.com/services/marine-software-services/ecoloadmaster-loadicator-software): what a loadicator is, what Ecoloadmaster calculates, vessel types, installation and FAQ
+- [Marine software services](https://www.greenshiptech.com/services/marine-software-services): Ecoloadmaster and custom maritime software development
+- [All services](https://www.greenshiptech.com/services): overview of the six service lines
+- [About us](https://www.greenshiptech.com/about): company background and team
+- [Contact](https://www.greenshiptech.com/contact): enquiries, demo and quote requests
+
+## Guides
+- [Why vessel stability software is critical](https://www.greenshiptech.com/blog/why-vessel-stability-software-is-critical)
+- [Loadicator requirements for bulk carriers and tankers](https://www.greenshiptech.com/blog/loadicator-requirements-bulk-carriers-tankers-class-approval)
+- [Blog index](https://www.greenshiptech.com/blog)
+
+## Facts
+- Head office: A-303, The Great Eastern Summit, Sector 15, CBD Belapur, Navi Mumbai 400614, India
+- Email: contact@greenshiptech.com
+- Phone: +91 2249700617
+- Serves clients in India, the Middle East, the Far East and Europe

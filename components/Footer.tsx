@@ -54,14 +54,15 @@ export default function Footer() {
 
   const footerLinks = {
     services: [
-      { href: '/services', label: 'Marine Software Services' },
-      { href: '/services', label: 'Ship Design & Engineering' },
-      { href: '/services', label: 'Survey & Certification' },
-      { href: '/services', label: 'Flag Registration' },
+      { href: '/services/marine-software-services', label: 'Marine Software Services' },
+      { href: '/services/marine-software-services/ecoloadmaster-loadicator-software', label: 'Ecoloadmaster Loadicator' },
+      { href: '/services/ship-design-engineering', label: 'Ship Design & Engineering' },
+      { href: '/services/survey-certification', label: 'Survey & Certification' },
+      { href: '/services/flag-registration-services', label: 'Flag Registration' },
     ],
     expertise: [
-      { href: '/services', label: 'Renewable Energy' },
-      { href: '/services', label: 'Ship Broking & Chartering' },
+      { href: '/services/renewable-energy-oil-gas', label: 'Renewable Energy' },
+      { href: '/services/ship-broking-chartering', label: 'Ship Broking & Chartering' },
       { href: '/client-portfolio', label: 'Client Portfolio' },
     ],
     company: [

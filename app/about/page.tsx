@@ -6,10 +6,26 @@ import Section from '@/components/Section';
 import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 import { companyInfo, contactInfo, milestones } from '@/data/company';
+import Link from 'next/link';
+import Script from 'next/script';
+import FaqSection from '@/components/FaqSection';
+import { aboutFaqs, ECOLOADMASTER_PATH } from '@/data/seo';
+
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  '@id': `${siteUrl}/about`,
+  url: `${siteUrl}/about`,
+  name: 'About Green Ship Technologies',
+  isPartOf: { '@id': `${siteUrl}/#website` },
+  about: { '@id': `${siteUrl}/#organization` },
+};
 
 export const metadata: Metadata = {
-  title: 'About Green Ship Technologies | Maritime Experts Since 2009 | Navi Mumbai',
-  description: 'Green Ship Technologies — established 2009, leading marine, offshore & industrial service provider in Navi Mumbai, India. 15+ years of maritime expertise, 200+ clients, 500+ projects across India, Middle East, Far East & Europe.',
+  title: 'About Us: Maritime Engineers & Software, Navi Mumbai',
+  description: 'Who is Green Ship Technologies? A marine, offshore & industrial service provider in Navi Mumbai, India, since 2009, and maker of Ecoloadmaster loadicator software. 15+ years of maritime expertise, 200+ clients, 500+ projects across India, Middle East, Far East & Europe.',
   openGraph: {
     title: 'About Green Ship Technologies | Maritime Experts Since 2009',
     description: 'Founded in 2009, Green Ship Technologies is a trusted name in maritime services — ship design, Ecoloadmaster software, IHM surveys, flag registration & offshore engineering from Navi Mumbai, India.',
@@ -23,6 +39,7 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <>
+      <Script id="about-schema" type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(aboutSchema) }} />
       <Navbar />
       <main>
         {/* Page Header */}
@@ -54,6 +71,9 @@ export default function AboutPage() {
               </h2>
               <p className="text-gray-600 leading-relaxed mb-6">
                 {companyInfo.description}
+              </p>
+              <p className="text-gray-600 leading-relaxed mb-4">
+                We also build our own software: <Link href={ECOLOADMASTER_PATH} className="text-teal-dark font-semibold hover:underline">Ecoloadmaster, a loadicator and ship loading computer</Link> for stability and hull strength calculations, alongside <Link href="/services" className="text-teal-dark font-semibold hover:underline">our full range of maritime services</Link>.
               </p>
               <p className="text-gray-600 leading-relaxed mb-8">
                 Headquartered in Navi Mumbai, India, we serve clients across India, the Middle East, Far East, and European countries — providing end-to-end maritime services that optimize efficiency, enhance safety, and promote sustainability.
@@ -211,6 +231,8 @@ export default function AboutPage() {
             </div>
           </div>
         </section>
+
+        <FaqSection id="about" heading="About Green Ship Technologies: FAQ" faqs={aboutFaqs} background="grey" />
 
         {/* CTA */}
         <section className="relative bg-gradient-to-br from-navy to-navy-dark text-white py-16 overflow-hidden">

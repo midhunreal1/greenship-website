@@ -6,10 +6,13 @@ import Section from '@/components/Section';
 import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 import { services } from '@/data/services';
+import Link from 'next/link';
+import FaqSection from '@/components/FaqSection';
+import { servicesFaqs, ECOLOADMASTER_PATH } from '@/data/seo';
 
 export const metadata: Metadata = {
-  title: 'Maritime Services | Ship Design, Marine Software, Surveys & More | Green Ship Technologies',
-  description: 'Comprehensive maritime services by Green Ship Technologies: Ecoloadmaster stability software, ship design & naval architecture, IHM & class surveys, flag registration (Panama/Liberia/Palau), offshore engineering, floating solar & ship broking.',
+  title: 'Maritime Services: Loadicator Software, Design & Surveys',
+  description: 'Explore Green Ship Technologies services: Ecoloadmaster loadicator and ship loading computer software, ship design & naval architecture, IHM & class surveys, flag registration (Panama/Liberia/Palau), offshore engineering, floating solar & ship broking.',
   openGraph: {
     title: 'Maritime Services | Green Ship Technologies | Navi Mumbai, India',
     description: 'Expert maritime solutions — marine software, ship design, vessel surveys, flag registration, offshore engineering, renewable energy & ship broking. Trusted by 200+ clients since 2009.',
@@ -43,6 +46,26 @@ export default function ServicesPage() {
             </div>
           </div>
         </section>
+
+        {/* Answer-style overview */}
+        <Section background="grey">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-4">What maritime services does Green Ship Technologies provide?</h2>
+            <p className="text-gray-700 text-lg leading-relaxed mb-6">
+              Green Ship Technologies, based in Navi Mumbai since 2009, provides six service lines: marine software (including the Ecoloadmaster loadicator), ship design and engineering, survey and certification, renewable energy and offshore engineering, ship broking and chartering, and flag registration.
+            </p>
+            <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-6">
+              {services.map((s) => (
+                <li key={s.id}>
+                  <Link href={`/services/${s.slug}`} className="text-teal-dark font-semibold hover:underline">{s.title}</Link>
+                </li>
+              ))}
+            </ul>
+            <p className="text-gray-600">
+              Looking for a loadicator or ship loading computer? See <Link href={ECOLOADMASTER_PATH} className="text-teal-dark font-semibold hover:underline">Ecoloadmaster loadicator software</Link>.
+            </p>
+          </div>
+        </Section>
 
         {/* Services List */}
         <Section background="white">
@@ -87,17 +110,35 @@ export default function ServicesPage() {
                         </li>
                       ))}
                     </ul>
+                    {service.subItems && service.subItems.length > 0 && (
+                      <p className="mt-3 text-sm text-gray-600">
+                        Explore:{' '}
+                        {service.subItems.map((sub, i) => (
+                          <span key={sub.slug}>
+                            {i > 0 && ' · '}
+                            <Link href={sub.href ?? `/services/${service.slug}/${sub.slug}`} className="text-teal-dark font-medium hover:underline">{sub.title}</Link>
+                          </span>
+                        ))}
+                      </p>
+                    )}
                   </div>
 
-                  <Button href="/contact" size="md" variant="primary">
-                    Enquire Now
-                    <Icon name="ArrowRight" size={16} className="ml-2" />
-                  </Button>
+                  <div className="flex flex-wrap items-center gap-4">
+                    <Button href="/contact" size="md" variant="primary">
+                      Enquire Now
+                      <Icon name="ArrowRight" size={16} className="ml-2" />
+                    </Button>
+                    <Link href={`/services/${service.slug}`} className="text-teal-dark font-semibold text-sm hover:underline">
+                      View {service.title} details →
+                    </Link>
+                  </div>
                 </div>
               </div>
             ))}
           </div>
         </Section>
+
+        <FaqSection id="services" heading="Maritime Services: Common Questions" faqs={servicesFaqs} background="grey" />
 
         {/* CTA */}
         <section className="relative bg-gradient-to-br from-navy to-navy-dark text-white py-16 overflow-hidden">

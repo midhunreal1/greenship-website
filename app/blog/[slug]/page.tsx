@@ -24,14 +24,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const post = blogPosts.find((p) => p.slug === slug);
   if (!post) return {};
   return {
-    title: post.title,
+    title: post.metaTitle ?? post.title,
     description: post.metaDescription,
     openGraph: {
       title: post.title,
       description: post.metaDescription,
       type: 'article',
       url: `${siteUrl}/blog/${slug}`,
-      images: post.image ? [{ url: post.image, width: 1200, height: 630 }] : [],
+      images: post.image ? [{ url: post.image, width: 1200, height: 630, alt: post.imageAlt ?? post.title }] : [],
     },
     alternates: {
       canonical: `/blog/${slug}`,
@@ -46,15 +46,17 @@ const categoryColors: Record<string, string> = {
   'NDT Services':          'bg-orange-100 text-orange-800',
   'Renewable Energy':      'bg-yellow-100 text-yellow-800',
   'Survey & Certification':'bg-teal-100 text-teal-800',
+  'Ship Broking & Chartering':'bg-indigo-100 text-indigo-800',
 };
 
 // Maps a post category to the service page it should link to (internal linking for SEO).
 const categoryService: Record<string, { href: string; label: string }> = {
-  'Marine Software':        { href: '/services/marine-software-services/ecoloadmaster', label: 'Ecoloadmaster loadicator software' },
+  'Marine Software':        { href: '/services/marine-software-services/ecoloadmaster-loadicator-software', label: 'Ecoloadmaster loadicator software' },
   'Flag Registration':      { href: '/services/flag-registration-services', label: 'Flag registration services' },
   'Ship Design':            { href: '/services/ship-design-engineering/retrofit-conversion', label: 'Ship design, retrofit & conversion engineering' },
   'Renewable Energy':       { href: '/services/renewable-energy-oil-gas', label: 'Renewable energy & offshore engineering' },
   'Survey & Certification': { href: '/services/survey-certification', label: 'Survey & certification services' },
+  'Ship Broking & Chartering': { href: '/services/ship-broking-chartering', label: 'Ship broking & chartering services' },
 };
 
 export default async function BlogPostPage({ params }: Props) {
@@ -128,7 +130,7 @@ export default async function BlogPostPage({ params }: Props) {
         <div className="relative h-64 sm:h-80 md:h-96 overflow-hidden">
           <Image
             src={post.image}
-            alt={post.title}
+            alt={post.imageAlt ?? post.title}
             fill
             priority
             quality={90}
@@ -219,7 +221,7 @@ export default async function BlogPostPage({ params }: Props) {
                 className="group bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300 border border-gray-100"
               >
                 <div className="relative h-40 overflow-hidden">
-                  <Image src={p.image} alt={p.title} fill loading="lazy" quality={85}
+                  <Image src={p.image} alt={p.imageAlt ?? p.title} fill loading="lazy" quality={85}
                     className="object-cover group-hover:scale-105 transition-transform duration-500" />
                   <div className="absolute inset-0 bg-linear-to-t from-navy/40 to-transparent" />
                 </div>

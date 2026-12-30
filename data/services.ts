@@ -11,9 +11,9 @@ export const services: Service[] = [
     slug: 'marine-software-services',
     subItems: [
       {
-        title: 'Ecoloadmaster (Loadicator software)',
-        slug: 'ecoloadmaster',
-        description: 'Advanced loadicator software for vessel stability calculations, load monitoring, and trim optimization in real-time.',
+        title: 'Ecoloadmaster Loadicator & Vessel Stability Software',
+        slug: 'ecoloadmaster-loadicator-software',
+        description: 'Ecoloadmaster is loadicator software, also called vessel stability software or a ship loading computer, for stability, longitudinal strength, trim and ballast calculations.',
       },
       {
         title: 'Marine Custom Software Development',

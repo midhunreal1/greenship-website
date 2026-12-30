@@ -16,35 +16,35 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.c
 
 const industrySeoMeta: Record<string, { title: string; description: string }> = {
   'commercial-shipping': {
-    title: 'Maritime Services for Commercial Shipping | Green Ship Technologies',
+    title: 'Maritime Services for Commercial Shipping',
     description: 'Comprehensive maritime services for bulk carriers, tankers, container ships & general cargo vessels — Ecoloadmaster stability software, IHM surveys, class surveys, flag registration & ship brokerage.',
   },
   'offshore-oil-gas': {
-    title: 'Offshore & Oil Gas Engineering Services | Green Ship Technologies',
+    title: 'Offshore & Oil Gas Engineering Services',
     description: 'Specialized offshore engineering for FPSOs, drilling rigs & subsea infrastructure — ship design, mooring & motion analysis, IHM surveys, flag state inspections & offshore structural engineering.',
   },
   'naval-defence': {
-    title: 'Naval & Defence Maritime Services | Green Ship Technologies',
+    title: 'Naval & Defence Maritime Services',
     description: 'Engineering and survey support for naval vessels, coast guard ships & defence maritime assets — ship design, vessel conversions, class & statutory surveys, flag state inspections & vessel registration.',
   },
   'renewable-energy': {
-    title: 'Renewable Energy Marine Engineering | Floating Solar & Offshore Wind | Green Ship Technologies',
+    title: 'Marine Renewable Energy Engineering',
     description: 'Marine engineering for the energy transition — floating solar PV system design, offshore wind farm engineering support, wave energy, and offshore renewable infrastructure from India.',
   },
   'shipbuilding-repair': {
-    title: 'Shipbuilding & Ship Repair Technical Services | Green Ship Technologies',
+    title: 'Shipbuilding & Ship Repair Technical Services',
     description: 'Design, survey & technical supervision for shipyards — new build design, retrofit & conversion engineering, BWTS/scrubber installation, IHM surveys, class surveys & Ecoloadmaster stability software.',
   },
   'port-terminal': {
-    title: 'Port & Terminal Maritime Services | Green Ship Technologies',
+    title: 'Port & Terminal Maritime Services',
     description: 'Marine consulting and software solutions for port authorities & terminal operators — Ecoloadmaster loadicator software, bespoke maritime software development & marine survey services.',
   },
   'maritime-finance-insurance': {
-    title: 'Maritime Finance & Marine Insurance Technical Services | Green Ship Technologies',
+    title: 'Marine Finance & Insurance Technical Services',
     description: 'Technical due diligence for ship finance & P&I clubs — vessel condition surveys, IHM surveys, pre-purchase inspections, sale & purchase brokerage & chartering services.',
   },
   'yacht-leisure-marine': {
-    title: 'Yacht & Leisure Marine Services | Superyacht Design & Survey | Green Ship Technologies',
+    title: 'Yacht & Superyacht Design and Survey',
     description: 'Design, certification & survey services for superyachts & recreational vessels — ship design, class & statutory surveys, pre-purchase condition surveys, sale & purchase brokerage & flag registration.',
   },
 };
@@ -62,7 +62,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const industry = industries.find((i) => i.slug === slug);
   if (!industry) return {};
   const seo = industrySeoMeta[slug];
-  const title = seo?.title ?? `${industry.title} | Green Ship Technologies`;
+  const title = seo?.title ?? industry.title;
   const description = seo?.description ?? industry.description;
   return {
     title,

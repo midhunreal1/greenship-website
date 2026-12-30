@@ -7,7 +7,7 @@ import Section from '@/components/Section';
 import { blogPosts } from '@/data/blog';
 
 export const metadata: Metadata = {
-  title: 'Maritime Blog & Technical Insights | Green Ship Technologies',
+  title: 'Maritime Blog & Technical Insights',
   description: 'Expert maritime articles from Green Ship Technologies — vessel stability software, IHM surveys, BWTS & scrubber installation, flag registration (Panama/Liberia), ship design, offshore engineering & renewable energy.',
   openGraph: {
     title: 'Maritime Blog & Technical Insights | Green Ship Technologies',
@@ -65,7 +65,7 @@ export default function BlogPage() {
               <div className="relative h-44 sm:h-56 lg:h-full lg:min-h-[280px] overflow-hidden">
                 <Image
                   src={featured.image}
-                  alt={featured.title}
+                  alt={featured.imageAlt ?? featured.title}
                   fill
                   priority
                   quality={90}
@@ -110,7 +110,7 @@ export default function BlogPage() {
                   <div className="relative h-48 overflow-hidden">
                     <Image
                       src={post.image}
-                      alt={post.title}
+                      alt={post.imageAlt ?? post.title}
                       fill
                       loading="lazy"
                       quality={90}

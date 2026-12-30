@@ -10,7 +10,7 @@ import { contactInfo } from '@/data/company';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 export const metadata: Metadata = {
-  title: 'Contact Us | Green Ship Technologies | Maritime Services Enquiry',
+  title: 'Contact Us | Maritime Services Enquiry, Navi Mumbai',
   description: 'Contact Green Ship Technologies in Navi Mumbai for maritime service enquiries — ship design, Ecoloadmaster software, IHM & class surveys, flag registration (Panama/Liberia), offshore engineering & ship broking. Get a quote today.',
   openGraph: {
     title: 'Contact Green Ship Technologies | Navi Mumbai, India',

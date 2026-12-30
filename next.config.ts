@@ -9,6 +9,16 @@ const securityHeaders = [
 ];
 
 const nextConfig: NextConfig = {
+  async redirects() {
+    return [
+      {
+        // Ecoloadmaster page slug now carries the loadicator keyword; keep old URL indexed-link equity.
+        source: '/services/marine-software-services/ecoloadmaster',
+        destination: '/services/marine-software-services/ecoloadmaster-loadicator-software',
+        statusCode: 301,
+      },
+    ];
+  },
   async headers() {
     return [
       {

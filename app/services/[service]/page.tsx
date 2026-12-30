@@ -17,27 +17,27 @@ const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.c
 
 const serviceSeoMeta: Record<string, { title: string; description: string }> = {
   'marine-software-services': {
-    title: 'Marine Software Services | Ecoloadmaster Stability Software & Custom Solutions',
+    title: 'Marine Software & Ecoloadmaster Loadicator',
     description: 'Advanced marine software by Green Ship Technologies — Ecoloadmaster loadicator for vessel stability, trim & load monitoring, plus bespoke maritime software for fleet management, PMS, voyage planning & compliance.',
   },
   'ship-design-engineering': {
-    title: 'Ship Design & Engineering | Naval Architecture, BWTS & Scrubber Retrofit | Green Ship Technologies',
+    title: 'Ship Design & Naval Architecture Services',
     description: 'Expert ship design & engineering services — new builds, conversions, BWTS installation (BWM Convention D-2), scrubber/EGCS retrofit, offshore structural engineering. Experienced naval architects based in Navi Mumbai, India.',
   },
   'survey-certification': {
-    title: 'Marine Survey & Certification | IHM, Class, Statutory & Flag State Surveys | Green Ship Technologies',
+    title: 'Marine Survey & Certification (IHM, Class)',
     description: 'Professional marine survey services — IHM surveys (IRS & ABS approved, Hong Kong Convention), class & statutory surveys (SOLAS/MARPOL), pre-purchase, condition, damage, bunker & draft surveys, and flag state inspections.',
   },
   'renewable-energy-oil-gas': {
-    title: 'Renewable Energy & Offshore Engineering | Floating Solar, Wind Farm & Oil Gas | Green Ship Technologies',
+    title: 'Floating Solar & Offshore Wind Engineering',
     description: 'Offshore and marine renewable energy engineering — floating solar PV system design, offshore wind farm engineering support, oil & gas infrastructure engineering. Driving maritime sustainability from India.',
   },
   'ship-broking-chartering': {
-    title: 'Ship Broking & Chartering | Vessel Sale & Purchase, Voyage & Time Charter | Green Ship Technologies',
+    title: 'Ship Broking & Chartering Services',
     description: 'Professional ship brokerage services — vessel sale & purchase transactions, market analysis & valuation, voyage charter, time charter, bareboat charter & post-fixture management. International maritime brokers.',
   },
   'flag-registration-services': {
-    title: 'Ship Flag Registration Services | Panama, Liberia, Palau, St. Kitts & More | Green Ship Technologies',
+    title: 'Ship Flag Registration (Panama, Liberia, Palau)',
     description: 'Streamlined vessel flag registration under leading open registries — Panama, Liberia, Palau, St. Kitts & Nevis, Comoros, Cook Islands, Belize, Sierra Leone & Tanzania. Expert flag registration services from India.',
   },
 };

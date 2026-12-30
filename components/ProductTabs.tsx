@@ -39,7 +39,7 @@ export default function ProductTabs({ products }: { products: Product[] }) {
       {/* Section heading */}
       <div className="text-center mb-10">
         <span className="text-teal-dark font-semibold text-sm tracking-wider uppercase mb-3 block">Our Software Product</span>
-        <h2 className="text-2xl sm:text-3xl font-bold text-navy">{product.name} — {product.tagline}</h2>
+        <h2 className="text-2xl sm:text-3xl font-bold text-navy">{product.name} Loadicator Software: Features and Modules</h2>
         <div className="w-16 h-1 bg-linear-to-r from-teal to-ocean mx-auto mt-4 rounded-full" />
       </div>
 
@@ -49,7 +49,7 @@ export default function ProductTabs({ products }: { products: Product[] }) {
           <span className="inline-block px-3 py-1 bg-teal/10 border border-teal/30 rounded-full text-teal-dark text-xs font-semibold mb-3">
             {product.badge}
           </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-navy mb-2">{product.name}</h2>
+          <h3 className="text-2xl sm:text-3xl font-bold text-navy mb-2">{product.name}</h3>
           <p className="text-teal-dark font-semibold mb-4">{product.tagline}</p>
           <p className="text-gray-600 leading-relaxed mb-6">{product.description}</p>
           <div className="grid grid-cols-2 gap-3 mb-6">
@@ -74,7 +74,7 @@ export default function ProductTabs({ products }: { products: Product[] }) {
             </Link>
           </div>
         </div>
-        <DesktopFrame src={product.heroImage} alt={product.name} />
+        <DesktopFrame src={product.heroImage} alt={`${product.name} loadicator and ship loading computer software screen`} />
       </div>
 
       {/* Features */}
@@ -128,7 +128,7 @@ export default function ProductTabs({ products }: { products: Product[] }) {
             <div className="w-9 h-9 rounded-lg flex items-center justify-center mb-2" style={{ background: 'linear-gradient(135deg,#0077b6,#2d9e2d)' }}>
               <Icon name={item.icon} size={18} className="text-white" />
             </div>
-            <h4 className="font-bold text-navy text-sm mb-1">{item.title}</h4>
+            <h3 className="font-bold text-navy text-sm mb-1">{item.title}</h3>
             <p className="text-gray-600 text-xs leading-relaxed">{item.description}</p>
           </div>
         ))}

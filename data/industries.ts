@@ -9,7 +9,7 @@ export const industries: Industry[] = [
     image: 'https://images.unsplash.com/photo-1578575437130-527eed3abbec?w=600&h=300&auto=format&fit=crop&q=80',
     slug: 'commercial-shipping',
     subItems: [
-      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster' },
+      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster-loadicator-software' },
       { title: 'Marine Custom Software', href: '/services/marine-software-services/marine-custom-software-development' },
       { title: 'IHM Surveys', href: '/services/survey-certification/ihm-surveys' },
       { title: 'Marine Surveys', href: '/services/survey-certification/marine-surveys' },
@@ -76,7 +76,7 @@ export const industries: Industry[] = [
     subItems: [
       { title: 'Ship Design', href: '/services/ship-design-engineering/ship-design' },
       { title: 'Retrofit & Conversion', href: '/services/ship-design-engineering/retrofit-conversion' },
-      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster' },
+      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster-loadicator-software' },
       { title: 'Marine Custom Software', href: '/services/marine-software-services/marine-custom-software-development' },
       { title: 'IHM Surveys', href: '/services/survey-certification/ihm-surveys' },
       { title: 'Class & Statutory Surveys', href: '/services/survey-certification/class-statutory-surveys' },
@@ -90,7 +90,7 @@ export const industries: Industry[] = [
     image: '/services/ship3.webp',
     slug: 'port-terminal',
     subItems: [
-      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster' },
+      { title: 'Ecoloadmaster (Loadicator)', href: '/services/marine-software-services/ecoloadmaster-loadicator-software' },
       { title: 'Marine Custom Software', href: '/services/marine-software-services/marine-custom-software-development' },
       { title: 'Marine Surveys', href: '/services/survey-certification/marine-surveys' },
       { title: 'Flag State Inspections', href: '/services/survey-certification/flag-state-inspections' },

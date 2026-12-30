@@ -33,9 +33,9 @@ export const products: Product[] = [
   {
     slug: 'ecoloadmaster',
     name: 'Ecoloadmaster',
-    tagline: 'Loadicator Software',
+    tagline: 'Loadicator & Vessel Stability Software',
     badge: 'Product',
-    description: 'Innovative Ecoloadmaster — Loadicator Software designed to optimize vessel loading processes and enhance operational efficiency in the maritime industry.',
+    description: 'Ecoloadmaster is loadicator software, also called vessel stability software or a ship loading computer, that calculates stability, hull strength, trim and ballast to optimise vessel loading and support safe, efficient cargo operations.',
     heroImage: '/services/ship-1.webp',
     serviceSlug: 'marine-software-services',
     stats: [
@@ -49,7 +49,7 @@ export const products: Product[] = [
       title: 'The Industry Challenge',
       body: 'Vessel operators face critical risks from improper loading — stability failures, structural damage, cargo loss, and non-compliance with class requirements. Manual calculations are error-prone, time-consuming, and fail to account for real-world dynamic loading conditions, exposing ships and crew to unacceptable risk.'
     },
-    overview: 'Ecoloadmaster is a comprehensive loadicator software with integrated modules for intact stability, longitudinal strength, damage stability, and cargo optimization. Built for real-world maritime operations, it delivers class-approved calculations with high speed, accuracy, and reliability — keeping your vessel safe and compliant at all times.',
+    overview: 'Ecoloadmaster is a comprehensive loadicator and vessel stability software (also a ship loading computer) with integrated modules for intact stability, longitudinal strength, damage stability, and cargo optimization. Built for real-world maritime operations, it delivers class-approved calculations with high speed, accuracy, and reliability — keeping your vessel safe and compliant at all times.',
     features: [
       {
         title: 'Intact Stability Calculation',

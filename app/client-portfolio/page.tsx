@@ -7,7 +7,7 @@ import Button from '@/components/Button';
 import Icon from '@/components/Icon';
 
 export const metadata: Metadata = {
-  title: 'Client Portfolio | 200+ Maritime Clients | Green Ship Technologies',
+  title: 'Client Portfolio | 200+ Maritime Clients',
   description: 'Green Ship Technologies has served 200+ maritime clients — shipowners, shipyards, offshore operators & maritime finance companies — across India, Middle East, Far East & Europe since 2009. 500+ projects completed.',
   openGraph: {
     title: 'Client Portfolio | Green Ship Technologies',

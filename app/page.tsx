@@ -14,10 +14,13 @@ import { services } from '@/data/services';
 import { industries } from '@/data/industries';
 import { testimonials } from '@/data/testimonials';
 import { companyInfo, contactInfo } from '@/data/company';
+import Link from 'next/link';
+import FaqSection from '@/components/FaqSection';
+import { homeFaqs, ECOLOADMASTER_PATH } from '@/data/seo';
 
 export const metadata: Metadata = {
-  title: 'Green Ship Technologies | Maritime Services & Marine Software | India',
-  description: 'Green Ship Technologies — maritime service provider since 2009. Ecoloadmaster stability software, ship design & naval architecture, IHM & class surveys, flag registration (Panama, Liberia, Palau), offshore engineering & ship broking. 200+ clients worldwide.',
+  title: { absolute: 'Green Ship Technologies | Loadicator Software & Maritime Services' },
+  description: 'Green Ship Technologies — maritime service provider since 2009. Ecoloadmaster loadicator and ship loading computer software, ship design & naval architecture, IHM & class surveys, flag registration (Panama, Liberia, Palau), offshore engineering & ship broking. 200+ clients worldwide.',
   openGraph: {
     title: 'Green Ship Technologies | Maritime Services & Marine Software | India',
     description: 'Expert maritime services from Navi Mumbai — Ecoloadmaster loadicator software, naval architecture, IHM surveys, flag registration (Panama/Liberia), offshore engineering & ship broking. 15+ years, 200+ clients.',
@@ -183,6 +186,28 @@ export default function Home() {
         {/* Client Portfolio — infinite scroll, right under About */}
         <ClientLogoCarousel />
 
+        {/* Featured software: internal link for loadicator / loading computer keywords */}
+        <Section background="grey">
+          <div className="max-w-4xl mx-auto text-center">
+            <span className="text-teal-dark font-semibold text-sm tracking-wider uppercase">Our Software</span>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-navy mt-2 mb-4">
+              Ecoloadmaster: Loadicator &amp; Vessel Stability Software
+            </h2>
+            <p className="text-gray-600 text-lg leading-relaxed mb-6">
+              Ecoloadmaster is our loadicator software, also called vessel stability software or a ship loading computer. It calculates intact stability, damage stability, longitudinal strength, trim and ballast for bulk carriers, tankers, container ships and offshore vessels.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center">
+              <Button href={ECOLOADMASTER_PATH} size="md" variant="primary">
+                Explore the Ecoloadmaster loadicator
+                <Icon name="ArrowRight" size={16} className="ml-2" />
+              </Button>
+              <Link href="/blog/loadicator-requirements-bulk-carriers-tankers-class-approval" className="inline-flex items-center justify-center text-teal-dark font-semibold hover:underline">
+                Do you need an approved loading computer?
+              </Link>
+            </div>
+          </div>
+        </Section>
+
         {/* Services Section */}
         <ServicesSection services={services} />
 
@@ -289,6 +314,8 @@ export default function Home() {
           subtitle="Trusted by shipping companies, yards, and maritime professionals worldwide"
         />
 
+
+        <FaqSection id="home" heading="Frequently Asked Questions" faqs={homeFaqs} background="white" />
 
         {/* CTA Section */}
         <section className="relative bg-gradient-to-br from-navy via-navy-dark to-[#051225] text-white py-14 sm:py-20 overflow-hidden">

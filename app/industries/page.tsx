@@ -11,7 +11,7 @@ import { industries } from '@/data/industries';
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 
 export const metadata: Metadata = {
-  title: 'Maritime Industries We Serve | Green Ship Technologies',
+  title: 'Maritime Industries We Serve',
   description: 'Green Ship Technologies delivers expert maritime services across commercial shipping, offshore & oil gas, naval & defence, renewable energy, shipbuilding, port & terminal, maritime finance, and yacht & leisure marine sectors.',
   openGraph: {
     title: 'Maritime Industries We Serve | Green Ship Technologies',

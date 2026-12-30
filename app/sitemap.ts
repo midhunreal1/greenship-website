@@ -5,7 +5,7 @@ import { blogPosts } from '@/data/blog';
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://www.greenshiptech.com';
 // Bump this date when site content changes materially; a fresh date on every build teaches Google to ignore lastmod.
-const now = new Date('2026-12-14');
+const now = new Date('2026-12-30');
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const staticRoutes: MetadataRoute.Sitemap = [
